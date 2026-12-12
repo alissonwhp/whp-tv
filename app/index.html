@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>WHP TV OS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+
+<div id="splash">
+ <div class="wordmark"><span class="w">W</span><span class="slash"></span><span class="hp">HP</span></div>
+ <div class="tagline">TV OS</div>
+</div>
+
+<main id="home" hidden>
+ <section id="shelf">
+  <div id="shelfArt"></div>
+  <div id="shelfFade"></div>
+  <div class="shelfText">
+   <h1 id="shelfTitle">WHP TV OS</h1>
+   <p id="shelfSub">Bem-vindo</p>
+  </div>
+ </section>
+
+ <header id="top">
+  <div class="brand"><span class="wm">WHP</span><span class="tv">TV</span></div>
+  <div class="capsule glass"><span id="platform"></span><span id="clock">--:--</span></div>
+ </header>
+
+ <div id="dock" class="glass"></div>
+ <div id="grid"></div>
+</main>
+
+<div id="saver" hidden>
+ <div id="aurora"></div>
+ <img id="ph0" alt=""><img id="ph1" alt="">
+ <div id="saverShade"></div>
+ <div id="saverClock"><b id="sTime">--:--</b><span id="sDate"></span></div>
+</div>
+
+<div id="toast" class="glass" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

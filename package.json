@@ -1,0 +1,12 @@
+{
+  "name": "whp-tv",
+  "appName": "WHP TV OS",
+  "version": "1.0.0",
+  "description": "Interface premium WHP TV para Samsung (TizenBrew) e LG",
+  "packageType": "app",
+  "appPath": "app/index.html",
+  "keys": ["MediaPlayPause", "ColorF0Red", "ColorF1Green", "ColorF2Yellow", "ColorF3Blue"],
+  "author": "WHP",
+  "license": "UNLICENSED",
+  "repository": { "type": "git", "url": "https://github.com/alissonwhp/whp-tv" }
+}

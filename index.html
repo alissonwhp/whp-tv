@@ -192,9 +192,9 @@ footer{max-width:1280px;margin:0 auto;padding:28px 6vw 40px;border-top:1px solid
    <a href="WHP-TV-OS-1.0-LG.ipk">Baixar para LG (.ipk) →</a>
   </div>
   <div class="plat glass reveal" data-p="samsung">
-   <span class="chip c-via">Versão web</span><h3>Samsung Tizen</h3>
+   <span class="chip c-via">Pelo TizenBrew</span><h3>Samsung Tizen</h3>
    <p class="brands">Smart TVs Samsung</p>
-   <p>Mesmo visual, abre seus streamings. Instala pelo computador com o Tizen Studio e o Modo Desenvolvedor.</p>
+   <p>Com o TizenBrew na TV: botão <b>verde</b> do controle → Adicionar módulo → <b>gh/alissonwhp/whp-tv</b>.</p>
    <a href="WHP-TV-OS-1.0-Samsung.wgt">Baixar para Samsung (.wgt) →</a>
   </div>
   <div class="plat glass reveal" data-p="other">
@@ -245,7 +245,7 @@ footer{max-width:1280px;margin:0 auto;padding:28px 6vw 40px;border-top:1px solid
   document.getElementById("main").setAttribute("href", p === "lg" ? "WHP-TV-OS-1.0-LG.ipk" : "WHP-TV-OS-1.0-Samsung.wgt");
   lbl.textContent = "Baixar para " + name;
 
-  b.textContent = name === "LG" ? "Sua TV é LG: abra o Homebrew Channel → Ajustes → Repositórios extras, adicione alissonwhp.github.io/whp-tv/api/apps.json e instale o WHP TV OS pela própria TV." : "Sua TV é Samsung: a Samsung só instala apps de fora da loja pelo computador. Com um aparelho Google TV na HDMI, a instalação é direta.";
+  b.textContent = name === "LG" ? "Sua TV é LG: abra o Homebrew Channel → Ajustes → Repositórios extras, adicione alissonwhp.github.io/whp-tv/api/apps.json e instale o WHP TV OS pela própria TV." : "Sua TV é Samsung: com o TizenBrew instalado, aperte o botão VERDE do controle → Adicionar módulo → digite gh/alissonwhp/whp-tv.";
   b.classList.add("show");
  } else if (p === "other") {
   b.textContent = "Nesta TV, o WHP TV OS roda por um aparelho Google TV ligado na HDMI (Chromecast com Google TV ou Google TV Streamer).";
