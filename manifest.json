@@ -1,0 +1,15 @@
+{
+  "id": "com.whp.tvos",
+  "version": "1.0.0",
+  "type": "web",
+  "title": "WHP TV OS",
+  "appDescription": "Interface premium WHP TV para LG webOS: tela inicial em vidro, seus streamings e protetor de tela.",
+  "iconUri": "https://alissonwhp.github.io/whp-tv/icon.png",
+  "sourceUrl": "https://github.com/alissonwhp/whp-tv",
+  "rootRequired": false,
+  "ipkUrl": "https://alissonwhp.github.io/whp-tv/WHP-TV-OS-1.0-LG.ipk",
+  "ipkHash": {
+    "sha256": "94631b1aff0f9d6c1664286d52d3d82280f28083bae230d782da98b3b24f9c72"
+  },
+  "ipkSize": 19748
+}

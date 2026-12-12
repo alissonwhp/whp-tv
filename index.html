@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHP TV OS</title>
+<style>
+:root{--ink:#F5F5F7;--mute:#A1A1A6;--dim:#6E6E73;--blue:#64D2FF;--ok:#30D158;--warn:#FFD60A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;color:var(--ink);font:17px/1.47 -apple-system,"SF Pro Display","Google Sans","Roboto","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:hidden}
+a{color:inherit}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 30px 80px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:600;letter-spacing:.32em;color:var(--mute);text-transform:uppercase}
+.wm{font-weight:900;font-size:26px;letter-spacing:-.04em;text-transform:none;background:linear-gradient(180deg,#fff,#8E8E93);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9vh 6vw 6vh;overflow:hidden}
+.aurora{position:absolute;inset:-20%;z-index:0;background:
+ radial-gradient(35% 30% at 30% 30%,rgba(110,120,255,.35),transparent 70%),
+ radial-gradient(30% 28% at 72% 25%,rgba(255,90,140,.22),transparent 70%),
+ radial-gradient(40% 35% at 50% 80%,rgba(80,200,255,.18),transparent 70%);
+ filter:blur(40px);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(-3%,-2%,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+.hero>*{position:relative;z-index:1}
+h1{margin-top:26px;font-size:clamp(52px,7.4vw,112px);line-height:1.02;font-weight:700;letter-spacing:-.045em}
+h1 em{font-style:normal;background:linear-gradient(100deg,#fff 0%,#c9c9d1 40%,#7d7d86 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:22px;font-size:clamp(19px,1.9vw,26px);color:var(--mute);max-width:34em;font-weight:500}
+.ctas{margin-top:38px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;padding:20px 40px;border-radius:999px;font-size:21px;font-weight:600;text-decoration:none;outline:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.2),box-shadow .25s}
+.btn svg{width:24px;height:24px}
+.primary{color:#000;background:#F5F5F7;box-shadow:0 12px 50px rgba(255,255,255,.22)}.primary>*{position:relative;z-index:1}.primary::after{z-index:0}
+.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(200,205,220,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out 1.2s infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.secondary{color:var(--ink)}
+.btn:hover,.btn:focus{transform:scale(1.07)}
+.primary:focus{box-shadow:0 0 0 5px rgba(255,255,255,.35),0 18px 60px rgba(255,255,255,.3)}
+.secondary:focus{box-shadow:0 0 0 4px rgba(255,255,255,.4)}
+.fine{margin-top:16px;font-size:14px;color:var(--dim)}
+
+/* TV MOCKUP */
+.tv{margin-top:6vh;width:min(78vw,980px);perspective:1600px}
+.tv-body{position:relative;aspect-ratio:16/9;border-radius:22px;padding:10px;background:linear-gradient(180deg,#2a2a2e,#0c0c0e);box-shadow:0 60px 120px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.12);transform:rotateX(8deg);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateX(8deg) translateY(0)}50%{transform:rotateX(6deg) translateY(-10px)}}
+.scr{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#0a0a0b}
+.shelf{position:absolute;inset:0;background:linear-gradient(130deg,#9b0f18,#2b0306 70%);animation:shelf 12s ease-in-out infinite}
+@keyframes shelf{0%,30%{background:linear-gradient(130deg,#9b0f18,#2b0306 70%)}36%,63%{background:linear-gradient(130deg,#1468b8,#04182c 70%)}70%,96%{background:linear-gradient(130deg,#0e2fa8,#030a2e 70%)}100%{background:linear-gradient(130deg,#9b0f18,#2b0306 70%)}}
+.shelf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,transparent 30%,transparent 72%,rgba(10,10,11,.85) 100%)}
+.s-title{position:absolute;left:5%;top:12%;text-align:left}
+.s-title b{display:block;font-size:clamp(22px,3.4vw,46px);letter-spacing:-.03em;font-weight:800}
+.s-title span{font-size:clamp(9px,.9vw,12px);color:rgba(255,255,255,.7)}
+.s-clock{z-index:2;position:absolute;right:3%;top:5%;padding:3px 4px 3px 12px;border-radius:99px;font-size:clamp(9px,.9vw,12px);display:flex;align-items:center;gap:7px}.s-clock .cc{width:clamp(12px,1.3vw,18px);height:clamp(12px,1.3vw,18px);border-radius:50%;background:rgba(255,255,255,.85)}.s-clock .av{width:clamp(12px,1.3vw,18px);height:clamp(12px,1.3vw,18px);border-radius:50%;background:#0A84FF;font-size:clamp(7px,.7vw,10px);display:flex;align-items:center;justify-content:center;font-weight:700}
+.s-logo{display:none;position:absolute;left:4%;top:6%;font-weight:900;font-size:clamp(10px,1.1vw,15px);letter-spacing:-.04em;color:#fff}
+.dock{position:absolute;left:2.5%;right:2.5%;top:62%;height:24%;border-radius:20px;display:grid;grid-template-columns:repeat(6,1fr);gap:2.2%;padding:2% 2.2%}
+.dock i,.row2 i{font-style:normal;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:clamp(7px,1.15vw,16px);letter-spacing:-.02em;text-align:center}
+.dock i{border-radius:10px;position:relative;overflow:hidden}
+.dock i:nth-child(1){background:linear-gradient(135deg,#d0002c,#4e0010)}
+.dock i:nth-child(2){background:linear-gradient(135deg,#b7070f,#3d0205);animation:focus 12s ease-in-out infinite}
+.dock i:nth-child(3){background:linear-gradient(135deg,#1a7fd6,#062a4c);animation:focus 12s ease-in-out -8s infinite}
+.dock i:nth-child(4){background:linear-gradient(135deg,#1438c0,#041046);animation:focus 12s ease-in-out -4s infinite}
+.dock i:nth-child(5){background:linear-gradient(135deg,#e0405a,#5a0d1a)}.dock i:nth-child(6){background:linear-gradient(135deg,#1d3fe0,#06124a)}
+@keyframes focus{0%,30%{transform:scale(1.14);box-shadow:0 10px 24px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.85);z-index:2}36%,100%{transform:scale(1);box-shadow:none;z-index:1}}
+.row2{position:absolute;left:4.7%;right:4.7%;top:90%;height:14%;display:grid;grid-template-columns:repeat(6,1fr);gap:2.2%}
+.row2 i{border-radius:10px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.75)}
+.tv-glow{height:60px;margin:-10px auto 0;width:70%;background:radial-gradient(50% 100% at 50% 0%,rgba(120,140,255,.25),transparent);filter:blur(12px)}
+
+/* SECTIONS */
+section.block{padding:14vh 6vw;max-width:1280px;margin:0 auto}
+.kicker{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:12px}
+h2{font-size:clamp(38px,4.6vw,64px);line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:16em}
+.sub{margin-top:16px;font-size:21px;color:var(--mute);max-width:36em}
+.feat{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.tile{border-radius:30px;padding:34px 30px;min-height:250px;display:flex;flex-direction:column;gap:12px}
+.tile svg{width:44px;height:44px;margin-bottom:10px}
+.tile h3{font-size:25px;letter-spacing:-.02em}
+.tile p{color:var(--mute);font-size:17px}
+
+.compat{margin-top:52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.plat{border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:10px;position:relative}
+.plat.me{border-color:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,255,255,.4),0 30px 80px rgba(0,0,0,.5)}
+.plat .you{position:absolute;right:24px;top:24px;font-size:12px;font-weight:700;letter-spacing:.18em;padding:6px 12px;border-radius:99px;background:#F5F5F7;color:#000}
+.plat h3{font-size:26px;letter-spacing:-.02em}
+.plat p{color:var(--mute);font-size:17px;max-width:30em}
+.chip{align-self:flex-start;font-size:14px;font-weight:600;padding:6px 14px;border-radius:99px}
+.c-ok{color:var(--ok);background:rgba(48,209,88,.14)}.c-warn{color:var(--warn);background:rgba(255,214,10,.14)}.c-via{color:var(--blue);background:rgba(100,210,255,.14)}
+.plat p.brands{color:var(--ink);font-weight:600;font-size:16px;opacity:.85}
+.plat a{align-self:flex-start;margin-top:8px;font-weight:600;text-decoration:none;padding:10px 0;font-size:18px}
+.plat a:focus,.plat a:hover{text-decoration:underline}
+
+.steps{margin-top:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;counter-reset:s}
+.step{border-radius:30px;padding:32px 30px}
+.step::before{counter-increment:s;content:counter(s);display:block;font-size:64px;font-weight:700;line-height:1;margin-bottom:18px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:23px;margin-bottom:8px}
+.step p{color:var(--mute)}
+
+.final{text-align:center;padding:16vh 6vw 12vh}
+.final h2{margin:0 auto}
+.final .ctas{margin-top:40px}
+footer{max-width:1280px;margin:0 auto;padding:28px 6vw 40px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+.banner{position:relative;z-index:2;margin:0 auto 22px;max-width:760px;border-radius:22px;padding:18px 24px;font-size:17px;display:none;text-align:left}
+.banner.show{display:block}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:860px){.feat,.compat,.steps{grid-template-columns:1fr}.tv{width:92vw}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="aurora" aria-hidden="true"></div>
+ <div id="banner" class="banner glass"></div>
+ <span class="eyebrow"><span class="wm">WHP TV</span></span>
+ <h1>Sua TV.<br><em>Reimaginada.</em></h1>
+ <p class="lead">Liquid Glass, movimento fluido e seus apps oficiais em uma interface feita para a sala.</p>
+ <div class="ctas">
+  <a id="main" class="btn primary" href="WHP-TV-OS-1.0.apk" autofocus>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+   <span id="mainLabel">Baixar para Google TV</span>
+  </a>
+  <a class="btn secondary glass" href="#compat">Ver compatibilidade</a>
+ </div>
+ <p class="fine">Versão 1.0 · atualizada em 12/12 · 1 MB · grátis · na TV: Downloader → alissonwhp.github.io/whp-tv</p>
+ <div class="tv" aria-hidden="true">
+  <div class="tv-body">
+   <div class="scr">
+    <div class="shelf"></div>
+    <div class="s-logo">WHP TV</div>
+    <div class="s-clock glass">09:41<i class="cc"></i><i class="av">A</i></div>
+    <div class="s-title"><b>Netflix</b><span>Serviço oficial · OK para abrir</span></div>
+    <div class="dock glass"><i>YouTube</i><i>Netflix</i><i>Prime Video</i><i>Disney+</i><i>Globoplay</i><i>HBO Max</i></div>
+    <div class="row2"><i>Spotify</i><i>Pesquisar</i><i>Central</i><i>Ajustes</i><i>Play Store</i><i>Todos</i></div>
+   </div>
+  </div>
+  <div class="tv-glow"></div>
+ </div>
+</header>
+
+<section class="block">
+ <p class="kicker reveal">Novo na versão 1.0</p>
+ <h2 class="reveal">Tudo o que você espera de uma TV premium.</h2>
+ <div class="feat">
+  <div class="tile glass reveal">
+   <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="6" y="10" width="36" height="24" rx="7"/><path d="M12 16c4-3 10-3 14 0" opacity=".6"/><path d="M18 40h12"/></svg>
+   <h3>Liquid Glass</h3><p>Vidro translúcido, reflexos de luz e profundidade em cada detalhe da tela.</p>
+  </div>
+  <div class="tile glass reveal">
+   <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 6L12 27h11l-2 15 15-22H25z"/></svg>
+   <h3>Leve de verdade</h3><p>Cerca de 1 MB, nada rodando em segundo plano e modo desempenho para TVs simples.</p>
+  </div>
+  <div class="tile glass reveal">
+   <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="7" y="9" width="14" height="10" rx="3"/><rect x="27" y="9" width="14" height="10" rx="3"/><rect x="7" y="27" width="14" height="10" rx="3"/><rect x="27" y="27" width="14" height="10" rx="3"/></svg>
+   <h3>Seus apps oficiais</h3><p>Netflix, YouTube, Prime Video, Disney+, Globoplay e mais — com login e qualidade originais.</p>
+  </div>
+   <div class="tile glass reveal">
+   <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="8" y="10" width="32" height="10" rx="5"/><circle cx="32" cy="15" r="2.5" fill="#fff"/><rect x="8" y="28" width="32" height="10" rx="5"/><circle cx="16" cy="33" r="2.5" fill="#fff"/></svg>
+   <h3>Central de Controle</h3><p>No canto superior direito: volume, Wi-Fi, fones e AirPods conectados, perfis e atalhos.</p>
+  </div>
+  <div class="tile glass reveal">
+   <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="18" r="6"/><circle cx="33" cy="18" r="6"/><path d="M7 38c2-6 6-9 10-9s8 3 10 9"/><path d="M27 33c1.5-2.5 3.5-4 6-4 4 0 8 3 10 9"/></svg>
+   <h3>Perfis</h3><p>Cada pessoa da casa com seus favoritos, tema e protetor de tela. Escolha quem está assistindo ao abrir.</p>
+  </div>
+  <div class="tile glass reveal">
+   <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="26" rx="5"/><path d="M6 29l10-8 8 6 6-4 12 8"/><circle cx="33" cy="17" r="3"/></svg>
+   <h3>Protetor de tela</h3><p>Paisagens, cidades e natureza em movimento lento, com relógio. Tema Aurora funciona sem internet.</p>
+  </div>
+</div>
+</section>
+
+<section class="block" id="compat">
+ <p class="kicker reveal">Compatibilidade</p>
+ <h2 class="reveal">Funciona na sua TV.</h2>
+ <p class="sub reveal">Google TV, Android TV, Fire TV, LG e Samsung — e qualquer outra TV com HDMI usando um aparelho Google TV.</p>
+ <div class="compat">
+  <div class="plat glass reveal" data-p="google">
+   <span class="chip c-ok">Compatível</span><h3>Google TV e Android TV</h3>
+   <p class="brands">TCL · Sony · Philips · Hisense · Xiaomi · TV Box Android</p>
+   <p>Instala em segundos e pode abrir sozinho ao ligar a TV.</p>
+   <a href="WHP-TV-OS-1.0.apk">Baixar agora →</a>
+  </div>
+  <div class="plat glass reveal" data-p="fire">
+   <span class="chip c-warn">Compatível como app</span><h3>Amazon Fire TV</h3>
+   <p class="brands">Fire TV Stick · Fire TV Cube</p>
+   <p>Funciona como app. A tela inicial da Amazon continua sendo a padrão.</p>
+   <a href="WHP-TV-OS-1.0.apk">Baixar agora →</a>
+  </div>
+  <div class="plat glass reveal" data-p="lg">
+   <span class="chip c-via">Pelo Homebrew Channel</span><h3>LG webOS</h3>
+   <p class="brands">Smart TVs LG</p>
+   <p>Com o Homebrew Channel na TV: Ajustes → Repositórios extras → adicione <b>alissonwhp.github.io/whp-tv/api/apps.json</b> e instale o WHP TV OS direto pela TV.</p>
+   <a href="WHP-TV-OS-1.0-LG.ipk">Baixar para LG (.ipk) →</a>
+  </div>
+  <div class="plat glass reveal" data-p="samsung">
+   <span class="chip c-via">Versão web</span><h3>Samsung Tizen</h3>
+   <p class="brands">Smart TVs Samsung</p>
+   <p>Mesmo visual, abre seus streamings. Instala pelo computador com o Tizen Studio e o Modo Desenvolvedor.</p>
+   <a href="WHP-TV-OS-1.0-Samsung.wgt">Baixar para Samsung (.wgt) →</a>
+  </div>
+  <div class="plat glass reveal" data-p="other">
+   <span class="chip c-via">Com aparelho Google TV</span><h3>Qualquer TV com HDMI</h3>
+   <p class="brands">Roku · Philco · AOC · Semp · TVs antigas</p>
+   <p>Com um aparelho Google TV na HDMI, qualquer tela vira uma WHP TV.</p>
+  </div>
+ </div>
+</section>
+
+<section class="block">
+ <p class="kicker reveal">Instalação</p>
+ <h2 class="reveal">Três passos. Menos de um minuto.</h2>
+ <div class="steps">
+  <div class="step glass reveal"><h3>Baixe</h3><p>Aperte “Baixar” no topo desta página com o controle.</p></div>
+  <div class="step glass reveal"><h3>Permita</h3><p>Se a TV pedir, autorize o Downloader a instalar apps e volte.</p></div>
+  <div class="step glass reveal"><h3>Instale</h3><p>Toque em Instalar. Atualizações mantêm seus favoritos e ajustes.</p></div>
+ </div>
+</section>
+
+<section class="final">
+ <h2 class="reveal">Pronto para ver sua TV<br>em outro nível?</h2>
+ <div class="ctas reveal">
+  <a class="btn primary" href="WHP-TV-OS-1.0.apk">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+   Baixar WHP TV OS
+  </a>
+ </div>
+</section>
+
+<footer><span>WHP · Precisão no design. Possibilidades na tecnologia.</span><span>WHP TV OS 1.0 · Instalação reversível, sem alterar o sistema da TV.</span></footer>
+
+<script>
+{
+ const ua = navigator.userAgent || "";
+ let p = "other", name = "";
+ if (/Web0S|webOS|NetCast/i.test(ua)) { p = "lg"; name = "LG"; }
+ else if (/Tizen|SMART-TV/i.test(ua)) { p = "samsung"; name = "Samsung"; }
+ else if (/AFT[A-Z]|Fire TV|Silk/i.test(ua)) { p = "fire"; name = "Fire TV"; }
+ else if (/Android/i.test(ua)) { p = "google"; name = "Google TV"; }
+ else if (/Macintosh|Windows|iPhone|iPad|CrOS|X11/i.test(ua)) { p = "pc"; }
+ const card = document.querySelector('.plat[data-p="' + p + '"]');
+ if (card) { const y = document.createElement("span"); y.className = "you"; y.textContent = "SUA TV"; card.appendChild(y); card.classList.add("me"); }
+ const b = document.getElementById("banner"), lbl = document.getElementById("mainLabel");
+ if (p === "fire") lbl.textContent = "Baixar para Fire TV";
+ if (p === "lg" || p === "samsung") {
+  // Na LG/Samsung, o botão principal baixa o pacote da própria marca.
+  document.getElementById("main").setAttribute("href", p === "lg" ? "WHP-TV-OS-1.0-LG.ipk" : "WHP-TV-OS-1.0-Samsung.wgt");
+  lbl.textContent = "Baixar para " + name;
+
+  b.textContent = name === "LG" ? "Sua TV é LG: abra o Homebrew Channel → Ajustes → Repositórios extras, adicione alissonwhp.github.io/whp-tv/api/apps.json e instale o WHP TV OS pela própria TV." : "Sua TV é Samsung: a Samsung só instala apps de fora da loja pelo computador. Com um aparelho Google TV na HDMI, a instalação é direta.";
+  b.classList.add("show");
+ } else if (p === "other") {
+  b.textContent = "Nesta TV, o WHP TV OS roda por um aparelho Google TV ligado na HDMI (Chromecast com Google TV ou Google TV Streamer).";
+  b.classList.add("show");
+ } else if (p === "pc") {
+  b.textContent = "Você está no computador. Na TV, abra o app Downloader e digite alissonwhp.github.io/whp-tv para instalar.";
+  b.classList.add("show");
+ }
+ const els = document.querySelectorAll(".reveal");
+ if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+  els.forEach(el => io.observe(el));
+ } else { els.forEach(el => el.classList.add("in")); }
+ try { document.getElementById("main").focus(); } catch (e) {}
+}
+</script>
+</body>
+</html>
